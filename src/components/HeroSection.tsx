@@ -27,10 +27,10 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-24 -top-6 hidden h-[560px] w-[560px] select-none object-contain opacity-[0.06] will-change-transform lg:block xl:-right-28 xl:h-[650px] xl:w-[650px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-0 lg:pt-16">
+        <div className="grid items-end gap-10 lg:grid-cols-12">
           {/* Esquerda: Proposta de Valor + CTA (padrão ricardoleal.digital) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6 lg:pb-20">
             <p
               className="animate-hero-enter text-xs font-semibold uppercase tracking-[0.18em] text-[#fcdd96]"
               style={{ animationDelay: '0ms' }}
@@ -112,33 +112,38 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Direita: Retrato Profissional */}
-          <div className="lg:col-span-5">
+          {/* Direita: Retrato Profissional Amplo e Integrado ao Fundo */}
+          <div className="lg:col-span-6">
             <div
-              className="animate-hero-enter relative mx-auto max-w-sm will-change-transform lg:max-w-none"
+              className="animate-hero-enter relative mx-auto max-w-md will-change-transform lg:max-w-none"
               style={{
                 animationDelay: '120ms',
                 transform: `translate3d(0, ${portraitShift}px, 0)`,
               }}
             >
-              <div className="relative overflow-hidden rounded-xl border border-[#fcdd96]/35 bg-[#0a192c] shadow-2xl">
+              <div className="relative">
                 <img
                   src="images/eduardo-xavier-navy.jpg"
                   alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
                   width={1024}
                   height={1024}
-                  className="aspect-[4/4.5] w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  className="aspect-square w-full object-cover object-top"
                   loading="eager"
                 />
+                {/* Fusão suave nas bordas laterais e inferior com o fundo #05101e */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#05101e] via-[#05101e]/75 to-transparent"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to top, #05101e 2%, rgba(5,16,30,0.65) 20%, transparent 45%), linear-gradient(to right, #05101e 0%, transparent 14%, transparent 86%, #05101e 100%)',
+                  }}
                 />
-                <div className="absolute inset-x-4 bottom-4 rounded-lg border border-[#fcdd96]/30 bg-[#05101e]/95 px-4 py-3 shadow-xl">
-                  <p className="font-display text-lg font-semibold text-white">
+                <div className="absolute inset-x-4 bottom-4 text-center sm:text-left">
+                  <p className="font-display text-xl font-semibold text-white">
                     {LAWYER_INFO.fullName}
                   </p>
-                  <p className="mt-0.5 text-xs font-medium text-[#fcdd96]">
+                  <p className="mt-0.5 text-xs font-medium tracking-wide text-[#fcdd96]">
                     {LAWYER_INFO.specialty}
                   </p>
                 </div>
