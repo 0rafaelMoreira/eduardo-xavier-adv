@@ -1,10 +1,14 @@
 import { Check } from 'lucide-react';
-import { HERO_SCOPES, LAWYER_INFO, WHATSAPP_URL } from '../constants/legalData';
-import { useScrollY } from '../hooks/useMotion';
+import { HERO_SCOPES, HERO_STATS, LAWYER_INFO, WHATSAPP_URL } from '../constants/legalData';
+import { useCountUp, useScrollY } from '../hooks/useMotion';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function HeroSection() {
   const scrollY = useScrollY();
+  const { ref: counterRef, value: recoveredCount } = useCountUp<HTMLDivElement>(
+    HERO_STATS.recoveredAccountsTarget,
+    1500,
+  );
   const clampedScroll = Math.min(scrollY, 700);
   const emblemShift = clampedScroll * 0.1;
   const portraitShift = clampedScroll * -0.05;
@@ -92,22 +96,26 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Faixa de Destaques (substituindo contadores comerciais com sobriedade OAB) */}
+            {/* Faixa de Destaques com contador animado de contas recuperadas */}
             <div
+              ref={counterRef}
               className="animate-hero-enter mt-10 grid grid-cols-3 gap-4 border-t border-[#172a42] pt-6"
               style={{ animationDelay: '390ms' }}
             >
               <div>
-                <p className="font-display text-xl font-bold text-[#fcdd96] sm:text-2xl">100%</p>
+                <p className="font-display text-2xl font-bold tabular-nums text-[#fcdd96] sm:text-3xl">
+                  {HERO_STATS.recoveredAccountsPrefix}
+                  {recoveredCount}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-300">{HERO_STATS.recoveredAccountsLabel}</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-[#fcdd96] sm:text-3xl">100%</p>
                 <p className="mt-0.5 text-xs text-slate-300">Processo Eletrônico</p>
               </div>
               <div>
-                <p className="font-display text-xl font-bold text-[#fcdd96] sm:text-2xl">Brasil</p>
+                <p className="font-display text-2xl font-bold text-[#fcdd96] sm:text-3xl">Brasil</p>
                 <p className="mt-0.5 text-xs text-slate-300">Atendimento Online</p>
-              </div>
-              <div>
-                <p className="font-display text-xl font-bold text-[#fcdd96] sm:text-2xl">Liminar</p>
-                <p className="mt-0.5 text-xs text-slate-300">Pedido de Urgência</p>
               </div>
             </div>
           </div>

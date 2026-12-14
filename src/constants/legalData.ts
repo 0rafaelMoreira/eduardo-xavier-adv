@@ -118,6 +118,44 @@ export const ONLINE_PROCESS_STEPS = [
   },
 ] as const;
 
+export const HERO_STATS = {
+  recoveredAccountsTarget: 350, // Altere para o número real de contas recuperadas
+  recoveredAccountsPrefix: '+',
+  recoveredAccountsLabel: 'Contas Recuperadas',
+};
+
+export const GOOGLE_REVIEWS = {
+  rating: '5,0',
+  reviewCountLabel: 'Avaliações no Google Meu Negócio',
+  profileUrl: 'https://www.google.com/search?q=Eduardo+Xavier+Advocacia', // Substitua pelo link direto do seu Perfil da Empresa no Google
+  items: [
+    {
+      id: 'rev-1',
+      author: 'Mariana S.',
+      initials: 'MS',
+      context: 'Instagram Comercial Recuperado',
+      text: 'Tive minha conta comercial do Instagram suspensa sem aviso. O atendimento foi rápido pelo WhatsApp, explicaram tudo com clareza e conseguimos restabelecer o perfil.',
+      timeAgo: 'Exemplo ilustrativo',
+    },
+    {
+      id: 'rev-2',
+      author: 'Carlos H.',
+      initials: 'CH',
+      context: 'Perfil Hackeado',
+      text: 'Invadiram minha conta e estavam aplicando golpes nos meus contatos. O Dr. Eduardo orientou passo a passo sobre as provas e atuou com agilidade no processo.',
+      timeAgo: 'Exemplo ilustrativo',
+    },
+    {
+      id: 'rev-3',
+      author: 'Fernanda L.',
+      initials: 'FL',
+      context: 'WhatsApp Business Reativado',
+      text: 'Meu número de atendimento foi banido repentinamente. Todo o processo foi online, sem precisar ir ao escritório, com acompanhamento direto até a solução.',
+      timeAgo: 'Exemplo ilustrativo',
+    },
+  ],
+} as const;
+
 export const FAQ_ITEMS = [
   {
     id: 'apelacao-negada',

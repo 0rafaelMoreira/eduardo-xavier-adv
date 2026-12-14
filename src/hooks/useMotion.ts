@@ -142,3 +142,60 @@ export function useElementParallax<T extends HTMLElement = HTMLDivElement>(maxOf
 
   return { ref, offset };
 }
+
+/**
+ * Animates a number smoothly from 0 to `target` once the element enters the viewport.
+ * Respects prefers-reduced-motion by returning `target` immediately.
+ */
+export function useCountUp<T extends HTMLElement = HTMLDivElement>(
+  target: number,
+  durationMs = 1400,
+) {
+  const ref = useRef<T | null>(null);
+  const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0));
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      const rafFallback = window.requestAnimationFrame(() => setValue(target));
+      return () => window.cancelAnimationFrame(rafFallback);
+    }
+
+    let rafId = 0;
+    let started = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !started) {
+          started = true;
+          observer.disconnect();
+          const startTime = performance.now();
+
+          const step = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / durationMs);
+            // easeOutCubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setValue(Math.round(eased * target));
+            if (progress < 1) {
+              rafId = window.requestAnimationFrame(step);
+            }
+          };
+
+          rafId = window.requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [target, durationMs]);
+
+  return { ref, value };
+}

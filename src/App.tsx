@@ -6,6 +6,7 @@ import { FooterCta } from './components/FooterCta';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ScenariosSection } from './components/ScenariosSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 
 export function App() {
   return (
@@ -24,6 +25,7 @@ export function App() {
         <ScenariosSection />
         <EvidenceAndProcessSection />
         <AboutSection />
+        <TestimonialsSection />
         <FaqSection />
       </main>
 
