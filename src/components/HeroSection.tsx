@@ -27,13 +27,12 @@ export function HeroSection() {
 
   const clampedScroll = Math.min(scrollY, 700);
   const emblemShift = clampedScroll * 0.1;
-  const portraitShift = clampedScroll * -0.05;
 
   return (
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden bg-[#05101e] text-white"
+      className="relative flex min-h-[calc(100vh-4.5rem)] items-end overflow-hidden bg-[#05101e] text-white"
     >
       {/* Brilho sutil curvo no fundo direito (estilo referência) */}
       <div
@@ -53,10 +52,10 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-20 top-1/2 hidden h-[600px] w-[600px] -translate-y-1/2 select-none object-contain opacity-[0.07] will-change-transform lg:block xl:-right-24 xl:h-[700px] xl:w-[700px]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-0 lg:pt-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-0 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-12">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
           {/* Esquerda: Nome + Headline Typewriter + Avatares + Contador + CTA */}
-          <div className="lg:col-span-6 lg:py-16">
+          <div className="lg:col-span-6 lg:pb-24 lg:pt-8">
             <p
               className="animate-hero-enter font-display text-sm font-medium uppercase tracking-[0.28em] text-[#fcdd96] sm:text-base"
               style={{ animationDelay: '0ms' }}
@@ -125,22 +124,23 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Direita: Retrato Recortado (fundo transparente) e Maior */}
+          {/* Direita: Retrato Recortado ancorado na base do Hero (sem corte flutuante) */}
           <div className="self-end lg:col-span-6">
             <div
-              className="animate-hero-enter relative mx-auto max-w-lg will-change-transform lg:max-w-none lg:scale-105 lg:origin-bottom"
-              style={{
-                animationDelay: '120ms',
-                transform: `translate3d(0, ${portraitShift}px, 0)`,
-              }}
+              className="animate-hero-enter relative mx-auto max-w-lg lg:max-w-none lg:origin-bottom lg:scale-105"
+              style={{ animationDelay: '120ms' }}
             >
               <img
                 src="images/eduardo-xavier-perfil.png"
                 alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
                 width={1024}
                 height={1024}
-                className="aspect-square w-full object-contain object-bottom"
+                className="block aspect-square w-full object-contain object-bottom"
                 loading="eager"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#05101e] via-[#05101e]/60 to-transparent"
               />
             </div>
           </div>
