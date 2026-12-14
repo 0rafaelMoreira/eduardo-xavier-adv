@@ -70,7 +70,7 @@ export function TestimonialsSection() {
             <article
               key={review.id}
               style={{ transitionDelay: `${idx * 80}ms` }}
-              className={`reveal-base flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all duration-300 hover:border-[#05101e]/30 hover:bg-white hover:shadow-lg ${
+              className={`reveal-base flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#05101e]/30 hover:bg-white hover:shadow-xl ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
               }`}
             >

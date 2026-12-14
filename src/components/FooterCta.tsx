@@ -43,7 +43,7 @@ export function FooterCta() {
               target="_blank"
               rel="noopener noreferrer"
               data-gtm-event="whatsapp_footer_click"
-              className="inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-3 rounded bg-[#16A34A] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-black/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-xl active:translate-y-0 sm:w-auto"
+              className="btn-cta-sheen inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-3 rounded bg-[#16A34A] px-8 py-4 text-base font-semibold text-white shadow-lg shadow-black/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-xl active:translate-y-0 sm:w-auto"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               <span>Falar agora pelo WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>

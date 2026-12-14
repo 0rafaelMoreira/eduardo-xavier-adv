@@ -51,7 +51,7 @@ export function EvidenceAndProcessSection() {
                       : 'translate-y-6 opacity-0'
                   }`}
                 >
-                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#fcdd96] bg-[#05101e] font-display text-lg font-bold text-[#fcdd96] shadow-sm transition-transform duration-300 hover:scale-110">
+                  <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#fcdd96] bg-[#05101e] font-display text-lg font-bold text-[#fcdd96] shadow-sm ring-0 ring-[#fcdd96]/25 transition-all duration-300 hover:scale-110 hover:ring-4">
                     {step.number}
                   </div>
                   <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-[#05101e]">

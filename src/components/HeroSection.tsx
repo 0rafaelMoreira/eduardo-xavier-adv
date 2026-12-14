@@ -35,10 +35,10 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative flex min-h-[calc(100vh-4.5rem)] items-end overflow-hidden bg-[#05101e] text-white"
     >
-      {/* Brilho sutil curvo no fundo direito (estilo referência) */}
+      {/* Brilho sutil curvo no fundo direito com respiração suave */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(24,58,100,0.48)_0%,rgba(5,16,30,0)_68%)]"
+        className="animate-ambient-glow pointer-events-none absolute -right-24 top-1/2 h-[720px] w-[720px] rounded-full bg-[radial-gradient(circle_at_center,rgba(24,58,100,0.52)_0%,rgba(5,16,30,0)_68%)] will-change-transform"
       />
 
       {/* Marca d'água sutil do emblema no fundo */}
@@ -93,7 +93,7 @@ export function HeroSection() {
                     alt={avatar.alt}
                     width={40}
                     height={40}
-                    className="h-10 w-10 rounded-full border-2 border-[#05101e] object-cover shadow-sm"
+                    className="h-10 w-10 rounded-full border-2 border-[#05101e] object-cover shadow-sm transition-transform duration-200 ease-out hover:z-10 hover:-translate-y-1 hover:scale-110"
                     loading="eager"
                   />
                 ))}
@@ -117,7 +117,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-gtm-event="whatsapp_hero_click"
-                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded bg-[#16A34A] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-xl sm:w-auto"
+                className="btn-cta-sheen inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-3 rounded bg-[#16A34A] px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-xl sm:w-auto"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 <span>Analisar meu caso pelo WhatsApp</span>

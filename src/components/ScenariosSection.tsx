@@ -80,7 +80,7 @@ export function ScenariosSection() {
                   }`}
                 >
                   <div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#05101e] text-[#fcdd96] transition-transform duration-300 group-hover:scale-105">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#05101e] text-[#fcdd96] transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-[#05101e]">
@@ -109,7 +109,7 @@ export function ScenariosSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-gtm-event="whatsapp_scenarios_click"
-              className="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded bg-[#16A34A] px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-lg"
+              className="btn-cta-sheen inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded bg-[#16A34A] px-7 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-lg"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               <span>Falar com advogado pelo WhatsApp</span>

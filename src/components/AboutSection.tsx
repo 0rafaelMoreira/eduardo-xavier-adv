@@ -20,7 +20,7 @@ export function AboutSection() {
         {/* Layout 2 colunas estilo Sobre do ricardoleal.digital */}
         <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 sm:p-10 lg:grid-cols-12">
           <div className="flex flex-col items-center text-center lg:col-span-4">
-            <div className="flex h-36 w-36 items-center justify-center rounded-full bg-[#05101e] p-4 shadow-xl ring-4 ring-[#fcdd96]/40">
+            <div className="flex h-36 w-36 items-center justify-center rounded-full bg-[#05101e] p-4 shadow-xl ring-4 ring-[#fcdd96]/40 transition-all duration-300 hover:scale-105 hover:ring-[#fcdd96]/70">
               <img
                 src="images/logo-emblem.png"
                 alt={`Emblema ${LAWYER_INFO.officeOrName}`}
@@ -65,7 +65,7 @@ export function AboutSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-gtm-event="whatsapp_about_click"
-                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-lg"
+                className="btn-cta-sheen inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] hover:shadow-lg"
               >
                 <WhatsAppIcon className="h-5 w-5 shrink-0" />
                 <span>Conversar com o {LAWYER_INFO.shortName}</span>
