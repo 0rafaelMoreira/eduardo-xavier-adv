@@ -127,7 +127,7 @@ export const HERO_STATS = {
 export const GOOGLE_REVIEWS = {
   rating: '5,0',
   reviewCountLabel: 'Avaliações no Google Meu Negócio',
-  profileUrl: 'https://www.google.com/search?q=Eduardo+Xavier+Advocacia', // Substitua pelo link direto do seu Perfil da Empresa no Google
+  profileUrl: 'https://share.google/IVozftSz5gJsDRB2G',
   items: [
     {
       id: 'rev-1',
