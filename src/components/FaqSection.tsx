@@ -13,9 +13,10 @@ export function FaqSection() {
 
   return (
     <section
+      id="faq"
       ref={ref}
       aria-labelledby="faq-heading"
-      className="bg-[#FFFFFF] py-20 text-[#05101e] sm:py-24"
+      className="border-t border-slate-200 bg-[#F8FAFC] py-16 text-[#05101e] sm:py-20"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div
@@ -23,9 +24,12 @@ export function FaqSection() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
           }`}
         >
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7c5c18]">
+            Dúvidas Comuns
+          </p>
           <h2
             id="faq-heading"
-            className="font-display text-3xl font-semibold tracking-tight text-[#05101e] sm:text-4xl"
+            className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#05101e] sm:text-4xl"
           >
             Perguntas Frequentes
           </h2>
@@ -34,7 +38,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="mt-12 divide-y divide-slate-200 border-y border-slate-200">
+        <div className="mt-10 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white px-6">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;

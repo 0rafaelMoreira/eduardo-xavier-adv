@@ -1,19 +1,28 @@
+import { Mail, Phone } from 'lucide-react';
 import {
   LAWYER_INFO,
   WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_NUMBER_RAW,
   WHATSAPP_NUMBER_SHORT,
   WHATSAPP_URL,
 } from '../constants/legalData';
 import { useReveal } from '../hooks/useMotion';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
+const FOOTER_LINKS = [
+  { label: 'Início', href: '#inicio' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Como Funciona', href: '#trajetoria' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'FAQ', href: '#faq' },
+] as const;
+
 export function FooterCta() {
   const { ref, isVisible } = useReveal<HTMLDivElement>(0.15);
-  const isEmailPlaceholder = LAWYER_INFO.email.includes('[');
 
   return (
     <footer id="footer-cta-section" className="bg-[#05101e] text-white">
-      <div className="border-b border-[#172a42] py-20 sm:py-24">
+      <div className="border-b border-[#172a42] py-16 sm:py-20">
         <div
           ref={ref}
           className={`reveal-base mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 ${
@@ -43,41 +52,48 @@ export function FooterCta() {
         </div>
       </div>
 
+      {/* Rodapé Institucional (estilo ricardoleal.digital) */}
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#172a42] pb-8 text-sm sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
+        <div className="grid gap-8 border-b border-[#172a42] pb-10 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-4">
             <img
               src="images/logo-eduardo-xavier.png"
               alt={`${LAWYER_INFO.officeOrName} — Advocacia`}
               width={160}
               height={50}
-              className="h-11 w-auto shrink-0 object-contain"
+              className="h-11 w-auto object-contain"
               loading="lazy"
             />
           </div>
-          <p className="text-slate-300">
-            Contato: WhatsApp{' '}
+
+          <nav aria-label="Links do rodapé" className="md:col-span-4">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="transition-colors hover:text-[#fcdd96]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col gap-2 text-sm text-slate-300 md:col-span-4 md:items-end">
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-gtm-event="whatsapp_footer_text_click"
-              className="font-medium text-white underline decoration-[#fcdd96]/60 underline-offset-4 hover:text-[#fcdd96]"
+              href={`tel:+${WHATSAPP_NUMBER_RAW}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-[#fcdd96]"
             >
-              {WHATSAPP_NUMBER_SHORT}
-            </a>{' '}
-            | E-mail:{' '}
-            {isEmailPlaceholder ? (
-              <span className="font-medium text-slate-300">{LAWYER_INFO.email}</span>
-            ) : (
-              <a
-                href={`mailto:${LAWYER_INFO.email}`}
-                className="font-medium text-white underline decoration-[#fcdd96]/60 underline-offset-4 hover:text-[#fcdd96]"
-              >
-                {LAWYER_INFO.email}
-              </a>
-            )}
-          </p>
+              <Phone className="h-4 w-4 text-[#fcdd96]" aria-hidden="true" />
+              <span>{WHATSAPP_NUMBER_SHORT}</span>
+            </a>
+            <a
+              href={`mailto:${LAWYER_INFO.email}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-[#fcdd96]"
+            >
+              <Mail className="h-4 w-4 text-[#fcdd96]" aria-hidden="true" />
+              <span>{LAWYER_INFO.email}</span>
+            </a>
+          </div>
         </div>
 
         <div className="mt-8 space-y-4 text-xs leading-relaxed text-slate-400">
@@ -90,7 +106,7 @@ export function FooterCta() {
             respectivos titulares.
           </p>
           <p className="text-slate-400">
-            © 2026 {LAWYER_INFO.copyrightName}. Todos os direitos reservados.
+            © 2026 Todos os direitos reservados a {LAWYER_INFO.copyrightName}.
           </p>
         </div>
       </div>
