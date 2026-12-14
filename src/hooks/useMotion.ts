@@ -199,3 +199,55 @@ export function useCountUp<T extends HTMLElement = HTMLDivElement>(
 
   return { ref, value };
 }
+
+/**
+ * Cycles through phrases with a smooth typewriter effect.
+ * Returns the first phrase immediately when prefers-reduced-motion is active.
+ */
+export function useTypewriter(
+  phrases: readonly string[],
+  typingMs = 65,
+  deletingMs = 35,
+  pauseMs = 1900,
+): string {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(() =>
+    prefersReducedMotion() ? (phrases[0]?.length ?? 0) : 0,
+  );
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion() || phrases.length === 0) return;
+
+    const current = phrases[phraseIndex % phrases.length] ?? '';
+    let delay = isDeleting ? deletingMs : typingMs;
+
+    if (!isDeleting && charCount === current.length) {
+      delay = pauseMs;
+    } else if (isDeleting && charCount === 0) {
+      delay = 280;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < current.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else {
+        if (charCount > 0) {
+          setCharCount((c) => c - 1);
+        } else {
+          setIsDeleting(false);
+          setPhraseIndex((idx) => (idx + 1) % phrases.length);
+        }
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [phrases, phraseIndex, charCount, isDeleting, typingMs, deletingMs, pauseMs]);
+
+  const current = phrases[phraseIndex % phrases.length] ?? '';
+  return current.slice(0, charCount);
+}
