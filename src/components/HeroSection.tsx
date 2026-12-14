@@ -33,12 +33,12 @@ export function HeroSection() {
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-[#05101e] text-white"
+      className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden bg-[#05101e] text-white"
     >
       {/* Brilho sutil curvo no fundo direito (estilo referência) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-0 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle_at_center,rgba(23,55,94,0.45)_0%,rgba(5,16,30,0)_70%)]"
+        className="pointer-events-none absolute -right-24 top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(24,58,100,0.48)_0%,rgba(5,16,30,0)_68%)]"
       />
 
       {/* Marca d'água sutil do emblema no fundo */}
@@ -46,19 +46,19 @@ export function HeroSection() {
         src="images/logo-emblem.png"
         alt=""
         aria-hidden="true"
-        width={580}
-        height={580}
+        width={640}
+        height={640}
         loading="lazy"
         style={{ transform: `translate3d(0, ${emblemShift}px, 0)` }}
-        className="pointer-events-none absolute -right-24 -top-6 hidden h-[560px] w-[560px] select-none object-contain opacity-[0.06] will-change-transform lg:block xl:-right-28 xl:h-[650px] xl:w-[650px]"
+        className="pointer-events-none absolute -right-20 top-1/2 hidden h-[600px] w-[600px] -translate-y-1/2 select-none object-contain opacity-[0.07] will-change-transform lg:block xl:-right-24 xl:h-[700px] xl:w-[700px]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pb-0 lg:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-8 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-0 lg:pt-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
           {/* Esquerda: Nome + Headline Typewriter + Avatares + Contador + CTA */}
-          <div className="lg:col-span-6 lg:pb-20">
+          <div className="lg:col-span-6 lg:py-16">
             <p
-              className="animate-hero-enter font-display text-sm font-medium uppercase tracking-[0.26em] text-[#fcdd96] sm:text-base"
+              className="animate-hero-enter font-display text-sm font-medium uppercase tracking-[0.28em] text-[#fcdd96] sm:text-base"
               style={{ animationDelay: '0ms' }}
             >
               EDUARDO XAVIER
@@ -66,7 +66,7 @@ export function HeroSection() {
 
             <h1
               id="hero-heading"
-              className="animate-hero-enter mt-3 min-h-[4.2rem] font-sans text-2xl font-normal leading-snug tracking-tight text-white sm:min-h-[3.5rem] sm:text-3xl lg:text-[2.15rem]"
+              className="animate-hero-enter mt-4 min-h-[4.8rem] font-sans text-3xl font-normal leading-snug tracking-tight text-white sm:min-h-[4rem] sm:text-4xl lg:text-[2.5rem]"
               style={{ animationDelay: '80ms' }}
             >
               Especialista em{' '}
@@ -125,33 +125,23 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Direita: Retrato Amplo e Limpo (sem caixa flutuante) */}
+          {/* Direita: Retrato Recortado (fundo transparente) e Maior */}
           <div className="self-end lg:col-span-6">
             <div
-              className="animate-hero-enter relative mx-auto max-w-md will-change-transform lg:max-w-none"
+              className="animate-hero-enter relative mx-auto max-w-lg will-change-transform lg:max-w-none lg:scale-105 lg:origin-bottom"
               style={{
                 animationDelay: '120ms',
                 transform: `translate3d(0, ${portraitShift}px, 0)`,
               }}
             >
-              <div className="relative">
-                <img
-                  src="images/eduardo-xavier-navy.jpg"
-                  alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
-                  width={1024}
-                  height={1024}
-                  className="aspect-square w-full object-cover object-top"
-                  loading="eager"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to top, #05101e 2%, rgba(5,16,30,0.55) 18%, transparent 40%), linear-gradient(to right, #05101e 0%, transparent 14%, transparent 86%, #05101e 100%)',
-                  }}
-                />
-              </div>
+              <img
+                src="images/eduardo-xavier-cutout.png"
+                alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
+                width={1024}
+                height={1024}
+                className="aspect-square w-full object-contain object-bottom"
+                loading="eager"
+              />
             </div>
           </div>
         </div>
