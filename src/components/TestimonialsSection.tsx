@@ -88,9 +88,14 @@ export function TestimonialsSection() {
               </div>
 
               <div className="mt-6 flex items-center gap-3 border-t border-slate-200 pt-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#05101e] text-xs font-bold text-[#fcdd96]">
-                  {review.initials}
-                </div>
+                <img
+                  src={review.avatar}
+                  alt={review.author}
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0 rounded-full border border-slate-200 object-cover"
+                  loading="lazy"
+                />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-[#05101e]">{review.author}</p>
                   <p className="truncate text-xs text-[#475569]">{review.context}</p>
