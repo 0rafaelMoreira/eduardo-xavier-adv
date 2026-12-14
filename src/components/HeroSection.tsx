@@ -11,11 +11,11 @@ const TYPEWRITER_PHRASES = [
 ] as const;
 
 const AVATAR_STACK = [
-  { initials: 'MS', bg: 'bg-[#fcdd96] text-[#05101e]' },
-  { initials: 'CH', bg: 'bg-[#172a42] text-white' },
-  { initials: 'FL', bg: 'bg-[#d4af5a] text-[#05101e]' },
-  { initials: 'RP', bg: 'bg-[#0a192c] text-[#fcdd96]' },
-  { initials: 'AL', bg: 'bg-slate-200 text-[#05101e]' },
+  { src: 'images/avatar-1.jpg', alt: 'Cliente atendida' },
+  { src: 'images/avatar-2.jpg', alt: 'Cliente atendido' },
+  { src: 'images/avatar-3.jpg', alt: 'Cliente atendida' },
+  { src: 'images/avatar-4.jpg', alt: 'Cliente atendido' },
+  { src: 'images/avatar-5.jpg', alt: 'Cliente atendida' },
 ] as const;
 
 export function HeroSection() {
@@ -87,12 +87,15 @@ export function HeroSection() {
             >
               <div className="flex -space-x-2.5" aria-hidden="true">
                 {AVATAR_STACK.map((avatar) => (
-                  <span
-                    key={avatar.initials}
-                    className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#05101e] text-[11px] font-bold shadow-sm ${avatar.bg}`}
-                  >
-                    {avatar.initials}
-                  </span>
+                  <img
+                    key={avatar.src}
+                    src={avatar.src}
+                    alt={avatar.alt}
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-full border-2 border-[#05101e] object-cover shadow-sm"
+                    loading="eager"
+                  />
                 ))}
               </div>
               <p className="text-sm text-slate-200 sm:text-base">
