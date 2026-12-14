@@ -135,7 +135,7 @@ export function HeroSection() {
               }}
             >
               <img
-                src="images/eduardo-xavier-cutout.png"
+                src="images/eduardo-xavier-perfil.png"
                 alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
                 width={1024}
                 height={1024}
