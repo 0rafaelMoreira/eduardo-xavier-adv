@@ -75,12 +75,25 @@
   }
 }
 
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
 .animate-hero-enter {
   animation: heroFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-whatsapp-ring {
   animation: softPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 4.2s ease-in-out infinite;
 }
 
 .reveal-base {
@@ -94,7 +107,8 @@
     scroll-behavior: auto;
   }
   .animate-hero-enter,
-  .animate-whatsapp-ring {
+  .animate-whatsapp-ring,
+  .animate-float-badge {
     animation: none !important;
   }
   *, *::before, *::after {

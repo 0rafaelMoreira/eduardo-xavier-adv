@@ -1,5 +1,6 @@
 import { HERO_STATS, LAWYER_INFO, WHATSAPP_URL } from '../constants/legalData';
 import { useCountUp, useScrollY, useTypewriter } from '../hooks/useMotion';
+import { SocialFloatingBadges } from './SocialFloatingBadges';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 const TYPEWRITER_PHRASES = [
@@ -130,6 +131,7 @@ export function HeroSection() {
               className="animate-hero-enter relative mx-auto max-w-lg lg:max-w-none lg:origin-bottom lg:scale-105"
               style={{ animationDelay: '120ms' }}
             >
+              <SocialFloatingBadges />
               <img
                 src="images/eduardo-xavier-perfil.png"
                 alt={`${LAWYER_INFO.fullName} - ${LAWYER_INFO.specialty}`}
