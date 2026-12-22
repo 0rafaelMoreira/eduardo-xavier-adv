@@ -153,6 +153,36 @@ export const GOOGLE_REVIEWS = {
   ],
 } as const;
 
+export const MEDIA_FEATURES = [
+  {
+    id: 'rota-juridica',
+    source: 'Portal Rota Jurídica',
+    title: 'Sentença determina reativação de perfil profissional no Instagram',
+    summary:
+      'Matéria sobre decisão do 6º Juizado Especial Cível de Goiânia em processo conduzido pelo Dr. Eduardo Xavier envolvendo conta comercial desativada.',
+    image: 'images/media-rota-juridica.jpg',
+    url: 'https://www.instagram.com/p/DhA0kd8BlHj/?jplx=Y3l4bTk1OG1ma2I2',
+  },
+  {
+    id: 'grupo-new-time',
+    source: 'Grupo New Time',
+    title: 'A advocacia na era digital exige estratégia, conhecimento e resultados',
+    summary:
+      'Destaque para a atuação especializada em recuperação de contas digitais, pós-graduação em Processo Civil e participação na Comissão de Direito Digital da OAB-GO.',
+    image: 'images/media-new-time.jpg',
+    url: 'https://www.instagram.com/p/DhA8UTYEfTu/?jplx=eGd6Nmc3MmE2am9w',
+  },
+  {
+    id: 'raphael-duarte',
+    source: 'Blog do Raphael Duarte',
+    title: 'Atuação nacional em bloqueios e recuperação de contas digitais',
+    summary:
+      'Reportagem sobre a defesa de usuários e empresas em casos de suspensão e invasão de contas no Instagram, Facebook e WhatsApp em todo o Brasil.',
+    image: 'images/media-raphael-duarte.jpg',
+    url: 'https://www.instagram.com/p/DfH-XU0x3i1/?dmpr=MW9yNXN5a25tOHg2Yw==',
+  },
+] as const;
+
 export const FAQ_ITEMS = [
   {
     id: 'apelacao-negada',
