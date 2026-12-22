@@ -11,11 +11,9 @@ const TYPEWRITER_PHRASES = [
 ] as const;
 
 const AVATAR_STACK = [
-  { src: 'images/avatar-1.jpg', alt: 'Cliente atendida' },
-  { src: 'images/avatar-2.jpg', alt: 'Cliente atendido' },
-  { src: 'images/avatar-3.jpg', alt: 'Cliente atendida' },
-  { src: 'images/avatar-4.jpg', alt: 'Cliente atendido' },
-  { src: 'images/avatar-5.jpg', alt: 'Cliente atendida' },
+  { src: 'images/client-elisacailane.jpg', alt: 'Elisa Souza (@elisacailane)' },
+  { src: 'images/client-jessica.jpg', alt: 'Jéssica Campos (@jessicacamposnutri)' },
+  { src: 'images/client-alinemarques.jpg', alt: 'Aline Marques (@alinemarques66_)' },
 ] as const;
 
 export function HeroSection() {
