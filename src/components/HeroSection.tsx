@@ -99,7 +99,7 @@ export function HeroSection() {
               <p className="text-sm text-slate-200 sm:text-base">
                 <strong className="font-bold tabular-nums text-white">
                   {HERO_STATS.recoveredAccountsPrefix}
-                  {recoveredCount}
+                  {recoveredCount.toLocaleString('pt-BR')}
                 </strong>{' '}
                 <span className="text-slate-300">contas recuperadas</span>
               </p>

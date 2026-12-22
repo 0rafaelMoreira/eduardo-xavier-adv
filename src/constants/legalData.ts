@@ -119,7 +119,7 @@ export const ONLINE_PROCESS_STEPS = [
 ] as const;
 
 export const HERO_STATS = {
-  recoveredAccountsTarget: 350, // Altere para o número real de contas recuperadas
+  recoveredAccountsTarget: 1000,
   recoveredAccountsPrefix: '+',
   recoveredAccountsLabel: 'Contas Recuperadas',
 };
