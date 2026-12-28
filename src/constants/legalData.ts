@@ -20,6 +20,9 @@ export const LAWYER_INFO = {
   email: 'eduardoxavier.advogados@gmail.com',
   copyrightName: 'Eduardo Xavier Advocacia',
   responseSla: 'Retorno direto em horário comercial • Triagem inicial pelo WhatsApp',
+  mapsUrl:
+    'https://www.google.com/maps/place/Eduardo+Xavier+Advogados/data=!4m2!3m1!1s0x0:0x25dfcc0c4943361b?sa=X&ved=1t:2428&ictx=111',
+  mapsEmbedUrl: 'https://www.google.com/maps?cid=2729124252350625307&output=embed',
 };
 
 export const HERO_SCOPES = [

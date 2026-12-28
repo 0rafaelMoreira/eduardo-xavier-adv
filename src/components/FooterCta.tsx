@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import {
   LAWYER_INFO,
   WHATSAPP_NUMBER_DISPLAY,
@@ -92,6 +92,15 @@ export function FooterCta() {
             >
               <Mail className="h-4 w-4 text-[#fcdd96]" aria-hidden="true" />
               <span>{LAWYER_INFO.email}</span>
+            </a>
+            <a
+              href={LAWYER_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 transition-colors hover:text-[#fcdd96]"
+            >
+              <MapPin className="h-4 w-4 text-[#fcdd96]" aria-hidden="true" />
+              <span>Ver localização no Google Maps</span>
             </a>
           </div>
         </div>

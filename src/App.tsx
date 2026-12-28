@@ -5,6 +5,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { FooterCta } from './components/FooterCta';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { LocationSection } from './components/LocationSection';
 import { MediaFeaturesSection } from './components/MediaFeaturesSection';
 import { ScenariosSection } from './components/ScenariosSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
@@ -29,6 +30,7 @@ export function App() {
         <MediaFeaturesSection />
         <TestimonialsSection />
         <FaqSection />
+        <LocationSection />
       </main>
 
       <FooterCta />
