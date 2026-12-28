@@ -72,16 +72,16 @@ export function EvidenceAndProcessSection() {
           className="mt-16 grid items-center gap-10 border-t border-slate-200 pt-14 lg:grid-cols-12"
         >
           <div className="lg:col-span-6">
-            <div ref={photoFrameRef} className="overflow-hidden rounded-xl shadow-lg">
+            <div ref={photoFrameRef} className="mx-auto max-w-md overflow-hidden rounded-xl shadow-lg lg:max-w-lg">
               <img
-                src="images/legal-office.jpg"
-                alt="Escritório de advocacia digital"
-                width={960}
-                height={540}
+                src="images/fachada-escritorio.jpg"
+                alt="Fachada do escritório Eduardo Xavier Advogados"
+                width={720}
+                height={960}
                 style={{
-                  transform: `scale(1.12) translate3d(0, ${photoOffset}px, 0)`,
+                  transform: `scale(1.08) translate3d(0, ${photoOffset}px, 0)`,
                 }}
-                className="aspect-[16/10] w-full object-cover will-change-transform"
+                className="aspect-[4/4.3] w-full object-cover object-center will-change-transform"
                 loading="lazy"
               />
             </div>
