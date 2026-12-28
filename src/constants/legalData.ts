@@ -20,9 +20,10 @@ export const LAWYER_INFO = {
   email: 'eduardoxavier.advogados@gmail.com',
   copyrightName: 'Eduardo Xavier Advocacia',
   responseSla: 'Retorno direto em horário comercial • Triagem inicial pelo WhatsApp',
+  address: 'R. 83-F, Qd. 21 - Lt. 90 - St. Sul, Goiânia - GO, 74083-240',
   mapsUrl:
     'https://www.google.com/maps/place/Eduardo+Xavier+Advogados/data=!4m2!3m1!1s0x0:0x25dfcc0c4943361b?sa=X&ved=1t:2428&ictx=111',
-  mapsEmbedUrl: 'https://www.google.com/maps?cid=2729124252350625307&output=embed',
+  mapsEmbedUrl: 'https://maps.google.com/maps?cid=2729124252350625307&output=embed',
 };
 
 export const HERO_SCOPES = [
@@ -129,7 +130,7 @@ export const HERO_STATS = {
 
 export const GOOGLE_REVIEWS = {
   rating: '5,0',
-  reviewCountLabel: 'Avaliações no Google Meu Negócio',
+  reviewCountLabel: '124 avaliações no Google',
   profileUrl: 'https://share.google/IVozftSz5gJsDRB2G',
   items: [
     {

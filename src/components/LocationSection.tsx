@@ -35,8 +35,10 @@ export function LocationSection() {
             <p className="mt-4 text-base leading-relaxed text-[#475569]">
               <strong className="font-semibold text-[#05101e]">Eduardo Xavier Advogados</strong>{' '}
               realiza atendimento remoto para todo o Brasil e atendimento presencial mediante
-              agendamento prévio pelo WhatsApp.
+              agendamento prévio.
             </p>
+
+            <p className="mt-3 text-sm font-medium text-[#05101e]">{LAWYER_INFO.address}</p>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -63,14 +65,26 @@ export function LocationSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] shadow-lg">
+          {/* Fachada do escritório + Google Maps lado a lado */}
+          <div className="grid gap-4 sm:grid-cols-12 lg:col-span-7">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] shadow-lg sm:col-span-5">
+              <img
+                src="images/fachada-escritorio.jpg"
+                alt="Fachada do escritório Eduardo Xavier Advogados"
+                width={720}
+                height={960}
+                loading="lazy"
+                className="h-[300px] w-full object-cover object-center sm:h-[360px]"
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] shadow-lg sm:col-span-7">
               <iframe
                 title="Localização de Eduardo Xavier Advogados no Google Maps"
                 src={LAWYER_INFO.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[320px] w-full border-0 sm:h-[360px]"
+                className="h-[300px] w-full border-0 sm:h-[360px]"
               />
             </div>
           </div>

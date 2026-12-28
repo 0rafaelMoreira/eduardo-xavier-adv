@@ -1,11 +1,10 @@
 import { Check } from 'lucide-react';
 import { EVIDENCE_CHECKLIST, ONLINE_PROCESS_STEPS } from '../constants/legalData';
-import { useElementParallax, useReveal } from '../hooks/useMotion';
+import { useReveal } from '../hooks/useMotion';
 
 export function EvidenceAndProcessSection() {
   const timelineReveal = useReveal<HTMLDivElement>(0.15);
   const measuresReveal = useReveal<HTMLDivElement>(0.12);
-  const { ref: photoFrameRef, offset: photoOffset } = useElementParallax<HTMLDivElement>(24);
 
   return (
     <section
@@ -14,7 +13,7 @@ export function EvidenceAndProcessSection() {
       className="bg-[#F8FAFC] py-16 text-[#05101e] sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Passo a passo (Timeline horizontal estilo Trajetória ricardoleal.digital) */}
+        {/* Passo a passo (Timeline horizontal) */}
         <div ref={timelineReveal.ref}>
           <div
             className={`reveal-base mx-auto max-w-2xl text-center ${
@@ -66,61 +65,40 @@ export function EvidenceAndProcessSection() {
           </div>
         </div>
 
-        {/* O que reunir (2 colunas com foto parallax) */}
+        {/* O que reunir (Checklist enxuto em 2 colunas) */}
         <div
           ref={measuresReveal.ref}
-          className="mt-16 grid items-center gap-10 border-t border-slate-200 pt-14 lg:grid-cols-12"
+          className="mt-16 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10"
         >
-          <div className="lg:col-span-6">
-            <div ref={photoFrameRef} className="mx-auto max-w-md overflow-hidden rounded-xl shadow-lg lg:max-w-lg">
-              <img
-                src="images/fachada-escritorio.jpg"
-                alt="Fachada do escritório Eduardo Xavier Advogados"
-                width={720}
-                height={960}
-                style={{
-                  transform: `scale(1.08) translate3d(0, ${photoOffset}px, 0)`,
-                }}
-                className="aspect-[4/4.3] w-full object-cover object-center will-change-transform"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <h3
-              className={`reveal-base font-display text-2xl font-semibold leading-tight tracking-tight text-[#05101e] sm:text-3xl ${
-                measuresReveal.isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
-              }`}
-            >
+          <div
+            className={`reveal-base max-w-2xl ${
+              measuresReveal.isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+            }`}
+          >
+            <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[#05101e] sm:text-3xl">
               O que reunir para agilizar a análise
             </h3>
-            <p
-              style={{ transitionDelay: '70ms' }}
-              className={`reveal-base mt-2.5 text-base text-[#475569] ${
-                measuresReveal.isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
-              }`}
-            >
+            <p className="mt-2 text-base text-[#475569]">
               Se possível, separe esses registros antes de enviar mensagem:
             </p>
-
-            <ul className="mt-6 space-y-3.5">
-              {EVIDENCE_CHECKLIST.map((item, idx) => (
-                <li
-                  key={item}
-                  style={{ transitionDelay: `${110 + idx * 60}ms` }}
-                  className={`reveal-base flex items-start gap-3 text-sm leading-relaxed text-[#05101e] sm:text-base ${
-                    measuresReveal.isVisible
-                      ? 'translate-y-0 opacity-100'
-                      : 'translate-y-4 opacity-0'
-                  }`}
-                >
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#7c5c18]" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
+
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {EVIDENCE_CHECKLIST.map((item, idx) => (
+              <li
+                key={item}
+                style={{ transitionDelay: `${90 + idx * 60}ms` }}
+                className={`reveal-base flex items-start gap-3 rounded-lg border border-slate-100 bg-[#F8FAFC] p-4 text-sm leading-relaxed text-[#05101e] sm:text-base ${
+                  measuresReveal.isVisible
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-4 opacity-0'
+                }`}
+              >
+                <Check className="mt-1 h-4 w-4 shrink-0 text-[#7c5c18]" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
